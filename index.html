@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EAMS - Employee Attendance Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Employee Attendance System</h1>
+      <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+    </header>
+
+    <!-- Single Standard Login Section -->
+    <div id="authSection" class="card login-box">
+      <form id="loginForm">
+        <h2>System Login</h2>
+        <p class="subtitle">Enter your assigned ID and Password</p>
+        <input type="text" id="loginUserId" placeholder="User ID (e.g. ADM001 or EMP001)" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+
+    <!-- 1. EMPLOYEE DASHBOARD -->
+    <div id="employeeDashboard" class="hidden">
+      <div class="card welcome-card">
+        <span class="badge badge-emp">Employee Portal</span>
+        <h2>Welcome, <span id="empName"></span></h2>
+        <p>ID: <strong id="empCode"></strong> | Department: <strong id="empDept"></strong></p>
+
+        <!-- Employee Navigation Tabs -->
+        <div class="nav-tabs">
+          <button id="empTabAttendance" class="nav-btn active" onclick="switchEmpTab('attendance')">Attendance</button>
+          <button id="empTabRequests" class="nav-btn" onclick="switchEmpTab('requests')">Requests & Replies <span id="empNotifBadge" class="notif-badge hidden">0</span></button>
+        </div>
+      </div>
+
+      <!-- Employee Tab 1: Attendance -->
+      <div id="empAttendanceSection">
+        <div class="card">
+          <h3>Daily Check-In / Check-Out</h3>
+          <div class="action-buttons" style="margin-top: 15px;">
+            <button class="btn-checkin" onclick="checkIn()">Check In</button>
+            <button class="btn-checkout" onclick="checkOut()">Check Out</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>My Attendance History</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="empAttendanceBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+            <!-- Employee Tab 2: Requests & Replies -->
+      <div id="empRequestsSection" class="hidden">
+        <div class="card">
+          <h3>Send Request / Question to Admin</h3>
+          <form id="sendMessageForm" class="message-form">
+            <input type="text" id="msgSubject" placeholder="Subject (e.g., Leave Request, Late Excuse)" required>
+            <textarea id="msgBody" rows="4" placeholder="Write your detailed request or message to Admin..." required></textarea>
+            <button type="submit" style="align-self: flex-start;">Submit Request</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Message History & Admin Replies</h3>
+          <div id="empMessagesList" class="message-cards-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="hidden">
+      <div class="card welcome-card">
+        <span class="badge badge-admin">Admin Control Panel</span>
+        <h2>Welcome, <span id="adminName"></span></h2>
+        <p>ID: <strong id="adminCode"></strong> | System Administrator</p>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="nav-tabs">
+          <button id="adminTabMain" class="nav-btn active" onclick="switchAdminTab('main')">Employees & Attendance</button>
+          <button id="adminTabRequests" class="nav-btn" onclick="switchAdminTab('requests')">Requests & Replies <span id="adminNotifBadge" class="notif-badge hidden">0</span></button>
+        </div>
+      </div>
+
+      <!-- Admin Tab 1: Employees & Attendance -->
+      <div id="adminMainSection">
+        <div class="card">
+          <h3>Register New Employee</h3>
+          <form id="addEmployeeForm" class="inline-form">
+            <input type="text" id="newEmpCode" placeholder="Employee ID (e.g. EMP002)" required>
+            <input type="text" id="newEmpName" placeholder="Full Name" required>
+            <input type="text" id="newEmpDept" placeholder="Department" required>
+            <input type="password" id="newEmpPass" placeholder="Assign Password" required>
+            <button type="submit">Create Employee</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Registered Employees</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Role</th>
+                              <th>Action</th>
+
+              </tr>
+            </thead>
+            <tbody id="employeesListBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>All Employees Attendance Records</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminAttendanceBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Requests & Replies -->
+      <div id="adminRequestsSection" class="hidden">
+        <div class="card">
+          <h3>Send Notice / Message to Employee</h3>
+          <form id="adminSendForm" class="message-form">
+            <div class="form-row">
+              <input type="text" id="targetEmpId" placeholder="Employee ID (e.g. EMP001 or ALL)" required>
+              <input type="text" id="adminMsgSubject" placeholder="Notice Subject" required>
+            </div>
+            <textarea id="adminMsgBody" rows="4" placeholder="Write detailed notice or instruction to employee(s)..." required></textarea>
+            <button type="submit" style="align-self: flex-start;">Send Notice</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Employee Requests & Replies</h3>
+          <div id="adminMessagesList" class="message-cards-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Reply Modal for Admin -->
+  <div id="replyModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Reply to Employee Request</h3>
+      <p id="modalRequestPreview" class="modal-preview"></p>
+      <textarea id="modalReplyText" rows="4" placeholder="Write your official reply here..."></textarea>
+      <div class="modal-actions">
+        <button onclick="submitModalReply()" class="btn-checkin">Send Reply</button>
+        <button onclick="closeReplyModal()" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
