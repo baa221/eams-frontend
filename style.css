@@ -313,3 +313,32 @@ textarea {
   overflow-wrap: break-word;
   word-break: break-word;
 }
+/* Mobile Responsive Fix */
+.card {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .inline-form, .form-row, .nav-tabs, .action-buttons {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  input, textarea, button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
